@@ -2,8 +2,14 @@
 
 ## Environment & Paths
 - Use relative project paths via `pathlib.Path` (Python) or `here::here()` (R). Never hardcode `C:\Users\...` or OneDrive paths.
-- Never modify files in `data/raw/`. Write cleaned datasets to `data/clean/` and outputs to `output/tables/` and `output/figures/`.
+- Never modify files in `data/1_raw_data/`. Write final tables and figures to `output/tables/` and `output/figures/`.
 - Declare all imports explicitly at the top of every `.py` script and `.ipynb` notebook (including `from IPython.display import display`).
+
+## Data Directory Structure (`data/`)
+Follow these strict rules for each folder in `data/`:
+- `data/1_raw_data/`: Untouched source datasets uploaded by the user. Read-only; never modify, overwrite, or delete files here.
+- `data/2_processed/`: Merged and organized datasets only, with no calculations, transformations, or modifications beyond ordering and structure.
+- `data/3_outputs/`: Any other data generated during the analysis process (e.g., calculated variables, model estimations, derived indices, and analytical datasets).
 
 ## Econometrics & Language Parity (Python <-> R)
 - Maintain schema, variable naming, and estimator parity between Python (`polars`, `pandas`, `pyfixest`, `statsmodels`) and R (`data.table`, `fixest`).
