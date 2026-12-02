@@ -29,6 +29,6 @@ Follow these strict rules for each folder in `data/`:
 - For analytical methods always refer to `docs\Methods.md`
 
 ## Reporting 
-- After some exploration and data analysis always generate a succint report with the following sections
+- After some exploration and data analysis always generate a succint report in markdown with the following sections
     "Questions/Data/Methods/Analysis/Limitations/Next steps/Replicability"
 - Generate the reports in `docs\llm_reports`
