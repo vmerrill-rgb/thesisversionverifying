@@ -1,6 +1,20 @@
+# ---
+# jupyter:
+#   jupytext:
+#     cell_metadata_filter: -all
+#     formats: ipynb,py:percent
+#     text_representation:
+#       extension: .py
+#       format_name: percent
+#       format_version: '1.3'
+#       jupytext_version: 1.19.6
+# ---
+
+# %%
 """Panel de diputados, polarización por partido y participación nominal (Python 3.10+)."""
 from __future__ import annotations
 
+# %%
 import argparse
 import csv
 import hashlib
@@ -13,10 +27,11 @@ import unicodedata
 from pathlib import Path
 from urllib.request import urlopen
 
+# %%
 import numpy as np
 import pandas as pd
 
-
+# %%
 P = "Period"
 ID = "Id"
 X = "dim_ideology"
@@ -58,6 +73,7 @@ SEATS_NEW = [3, 3, 5, 5, 7, 8, 8, 8, 7, 8, 6, 7, 5, 6, 5, 4, 7, 4,
              5, 8, 5, 4, 7, 5, 4, 5, 3, 3]
 
 
+# %%
 def clean(v):
     if pd.isna(v):
         return ""
@@ -65,6 +81,7 @@ def clean(v):
     return "" if s.casefold() in MISSING else s
 
 
+# %%
 def namekey(v):
     s = clean(v)
     if any(c in s for c in ("Ã", "Â", "â€")):
@@ -79,6 +96,7 @@ def namekey(v):
     return " ".join(re.sub(r"[^a-z0-9]+", " ", s).split())
 
 
+# %%
 def period(v):
     s = namekey(v)
     m = re.fullmatch(r"periodo? ([1-7])", s)
@@ -90,6 +108,7 @@ def period(v):
     raise ValueError(f"Período no reconocido: {v!r}. Use Periodo_1…Periodo_7 o año inicial.")
 
 
+# %%
 def id_key(v):
     s = clean(v)
     if not s or not re.fullmatch(r"\d+(?:\.0+)?", s) or int(s.split(".")[0]) < 1:
@@ -97,6 +116,7 @@ def id_key(v):
     return str(int(s.split(".")[0]))
 
 
+# %%
 def validate_keys(df, key, label):
     if df[key].isna().any().any() or df[key].eq("").any().any():
         raise ValueError(f"{label}: clave vacía en {key}")
@@ -105,12 +125,14 @@ def validate_keys(df, key, label):
         raise ValueError(f"{label}: clave duplicada {key}: {dup[key].head(12).to_dict('records')}")
 
 
+# %%
 def required(df, names, label):
     missing = set(names) - set(df)
     if missing:
         raise ValueError(f"{label}: faltan columnas {sorted(missing)}; disponibles {list(df)[:30]}")
 
 
+# %%
 def read(path, *, sheet=0, header=0):
     path = Path(path)
     if path.suffix.lower() in (".xlsx", ".xls"):
@@ -131,10 +153,12 @@ def read(path, *, sheet=0, header=0):
     raise ValueError(f"No se pudo leer {path}")
 
 
+# %%
 def numeric(s):
     return pd.to_numeric(s.map(clean), errors="coerce").replace([np.inf, -np.inf], np.nan)
 
 
+# %%
 def panel(path):
     df = read(path)
     required(df, [ID, P, "Name", X, "quant_parties", *PS], "ideología")
@@ -171,6 +195,7 @@ def panel(path):
     return df
 
 
+# %%
 def attach(df, addon, label):
     validate_keys(addon, KEY, label)
     out = df.merge(addon, on=KEY, how="left", validate="one_to_one", sort=False)
@@ -179,6 +204,7 @@ def attach(df, addon, label):
     return out
 
 
+# %%
 def identify_source_id(v, p, name):
     # Cambio de ID documentado en A_Ideology_Estimation.R de Fábrega.
     if p == "Periodo_5" and v == "1064" and namekey(name) == "pablo prieto lorca":
@@ -186,6 +212,7 @@ def identify_source_id(v, p, name):
     return v
 
 
+# %%
 def party_dates(path, p):
     d = read(path)
     required(d, ["Id", "Alias", "FechaInicio", "FechaTermino"], f"militancia {p}")
@@ -228,6 +255,7 @@ def party_dates(path, p):
     return pd.DataFrame(rows)
 
 
+# %%
 def rollcalls(path, p, exclude=()):
     df = read(path)
     required(df, META_VOTOS, f"matriz {p}")
@@ -261,6 +289,7 @@ def rollcalls(path, p, exclude=()):
     return out
 
 
+# %%
 def validate_name_ids(base, add, col, label):
     both = base[[*KEY, "Name"]].merge(add[[*KEY, col]], on=KEY, validate="one_to_one")
     wrong = both[both["Name"].map(namekey).ne(both[col].map(namekey))]
@@ -269,6 +298,7 @@ def validate_name_ids(base, add, col, label):
                          f"{wrong[[*KEY, 'Name', col]].head(12).to_dict('records')}")
 
 
+# %%
 def district_region(d, p):
     scheme = OLD if PER[p] < 2018 else NEW
     if d < 1 or d > scheme[-1][0]:
@@ -276,6 +306,7 @@ def district_region(d, p):
     return next(code for end, code in scheme if d <= end)
 
 
+# %%
 def geography(path):
     geo = read(path)
     required(geo, [*KEY, "Distrito"], "geografía")
@@ -292,6 +323,7 @@ def geography(path):
     return geo
 
 
+# %%
 def election(path, year, base, sheet, header):
     d = read(path, sheet=sheet, header=header)
     aliases = {namekey(c): c for c in d}
@@ -321,6 +353,7 @@ def election(path, year, base, sheet, header):
             default="sin_ideologia_publicada" if track.empty else "sin_vinculo"))
 
 
+# %%
 def stats(g, mode, R, with_parts=False):
     part = g.groupby(mode, sort=True)[X].agg(n="size", centroide="mean", sd="std")
     n = len(g)
@@ -356,18 +389,22 @@ def stats(g, mode, R, with_parts=False):
     return info, part
 
 
+# %%
 def sample(d, mode):
     return d[d[X].notna() & d[mode].notna()]
 
 
+# %%
 def pop(d, p):
     return d[d[P].eq(p)]
 
 
+# %%
 def safe_ratio(a, b):
     return a / b if b else np.nan
 
 
+# %%
 def dispersion(weights, x, party, R):
     sizes = np.bincount(party, weights=weights, minlength=int(party.max()+1))
     valid = sizes > 0
@@ -379,6 +416,7 @@ def dispersion(weights, x, party, R):
     return float(np.sqrt(s @ (y - s @ y)**2) / R)
 
 
+# %%
 def contrast(period_frames, mode, R, coeffs, rng, B, infer=True):
     n_by_p = [len(g) for g in period_frames]
     pts = [stats(g, mode, R)[0].get("dalton", np.nan) for g in period_frames]
@@ -408,6 +446,7 @@ def contrast(period_frames, mode, R, coeffs, rng, B, infer=True):
     return row
 
 
+# %%
 def jknife(g, mode, R):
     if len(g) < 3 or not np.isfinite(R):
         return np.nan, np.nan
@@ -425,6 +464,7 @@ def jknife(g, mode, R):
     return float(np.max(np.abs(a-full))) if np.isfinite(a).all() else np.nan, float(np.isfinite(a).mean())
 
 
+# %%
 def proxy(g, rest, mode, R, m):
     # Use the SAME parties and local shares. Shrink toward estimates excluding the target region.
     z = g.groupby(mode)[X].agg(["mean", "size"])
@@ -442,6 +482,7 @@ def proxy(g, rest, mode, R, m):
     return float(value), pure, supported_share
 
 
+# %%
 def seats(p):
     weights = [2]*60 if PER[p] < 2018 else SEATS_NEW
     answer = {r: 0 for r in REGIONS}
@@ -451,6 +492,7 @@ def seats(p):
     return answer
 
 
+# %%
 def reconciliation(d, p, votes, geo):
     g = pop(d, p)
     valid = g[X].notna()
@@ -492,6 +534,7 @@ def reconciliation(d, p, votes, geo):
     return row, [{P: p, "incidencia": k, ID: i} for k, values in differences.items() for i in values]
 
 
+# %%
 def diagnostics(d, p):
     frame = pop(d, p)
     rows = []
@@ -502,6 +545,7 @@ def diagnostics(d, p):
     return rows
 
 
+# %%
 def summarize(d, att, geo, out, B, seed, min_n, min_cov, max_loo, m_pool):
     a = d[d[P].isin(MAIN)]
     observed = a[X].dropna()
@@ -629,7 +673,7 @@ def summarize(d, att, geo, out, B, seed, min_n, min_cov, max_loo, m_pool):
     contrasts, links = [], []
     for mode in ("salida", "salida_fechada") if can_date else ("salida",):
         pts = {p: sample(pop(a, p), mode) for p in MAIN}
-        for left, right in zip(MAIN, MAIN[1:]):
+        for left, right in pairwise(MAIN, MAIN[1:]):
             g, h = pts[left], pts[right]
             both = set(g[ID]) & set(h[ID])
             contrasts.append({"atribucion": mode, "familia": "adyacentes", "desde": left, "hasta": right,
@@ -667,10 +711,12 @@ def summarize(d, att, geo, out, B, seed, min_n, min_cov, max_loo, m_pool):
             "n_regiones_panel_comun": sum(row["region_panel_comun"] for row in selection) if geo is not None else None}
 
 
+# %%
 def digest(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+# %%
 def get_public(kind, p, directory):
     ident = PUBLIC[kind] if p is None else PUBLIC[kind][p]
     url = f"{DS}{ident}?format=original"
@@ -692,6 +738,7 @@ def get_public(kind, p, directory):
     return path, url
 
 
+# %%
 def kv(args, convert):
     entries = {}
     for s in args or ():
@@ -705,6 +752,7 @@ def kv(args, convert):
     return entries
 
 
+# %%
 def main(argv=None):
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--publico", action="store_true", help="Descarga archivos Dataverse faltantes por ID fijo.")
@@ -805,5 +853,6 @@ def main(argv=None):
     print(f"Resultados verificados en {args.out.resolve()}. R = {summary['R']:.6f}.")
 
 
+# %%
 if __name__ == "__main__":
     main()

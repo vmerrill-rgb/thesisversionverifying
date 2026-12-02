@@ -1,0 +1,40 @@
+\begin{table}[htbp]
+  \centering
+  \caption{Polarizaci\'on legislativa por regi\'on armonizada: \'indice MAD normalizado (2010--2026)}
+  \label{tab:mad_regional}
+  \footnotesize
+  \setlength{\tabcolsep}{4.5pt}
+  \begin{tabular}{lcccccccc}
+    \toprule
+    & \multicolumn{4}{c}{MAD no ponderado normalizado} & \multicolumn{4}{c}{MAD ponderado normalizado} \\
+    \cmidrule(lr){2-5} \cmidrule(lr){6-9}
+    Regi\'on & 2010--14 & 2014--18 & 2018--22 & 2022--26\textsuperscript{a} & 2010--14 & 2014--18 & 2018--22 & 2022--26\textsuperscript{a} \\
+    \midrule
+    \multicolumn{9}{l}{\textit{Panel A. Regiones del panel com\'un (soporte directo)}} \\
+    Valparaíso & 0.3354 & 0.2258 & 0.4122 & 0.3872 & 0.3482 & 0.2543 & 0.4683 & 0.3564 \\
+    Metropolitana & 0.3209 & 0.2777 & 0.3232 & 0.3185 & 0.3411 & 0.2938 & 0.3872 & 0.3539 \\
+    O'Higgins & 0.1834 & 0.1713 & 0.3234 & 0.3574 & 0.2394 & 0.2522 & 0.3110 & 0.3407 \\
+    Maule & 0.3657 & 0.2045 & 0.3092 & 0.3703 & 0.3616 & 0.2192 & 0.2767 & 0.3074 \\
+    Biobío y Ñuble & 0.2561 & 0.2324 & 0.3477 & 0.3998 & 0.2855 & 0.2302 & 0.3529 & 0.2724 \\
+    La Araucanía & 0.2472 & 0.1475 & 0.3747 & 0.3152 & 0.2694 & 0.1967 & 0.4002 & 0.2572 \\
+    Los Lagos & 0.3379 & 0.2989 & 0.4084 & 0.3124 & 0.3440 & 0.2981 & 0.4499 & 0.3097 \\
+    \midrule
+    \multicolumn{9}{l}{\textit{Panel B. Regiones con soporte limitado (interpretaci\'on cautelosa)}} \\
+    Arica y Parinacota & 0.2300 & 0.1647 & 0.4900 & 0.3009 & 0.2300 & 0.1647 & 0.4900 & 0.2675 \\
+    Tarapacá & 0.2703 & 0.3123 & 0.3372 & 0.4935 & 0.2703 & 0.3123 & 0.3793 & 0.4935 \\
+    Antofagasta & 0.3679 & 0.3293 & 0.3730 & 0.3318 & 0.4138 & 0.3705 & 0.4774 & 0.3059 \\
+    Atacama & 0.3895 & 0.0406 & 0.3808 & 0.1764 & 0.4381 & 0.0406 & 0.3788 & 0.2049 \\
+    Coquimbo & 0.2579 & 0.2876 & 0.3386 & 0.3459 & 0.2694 & 0.2820 & 0.3728 & 0.4058 \\
+    Los Ríos & 0.3538 & 0.2171 & 0.5237 & 0.4396 & 0.3538 & 0.2443 & 0.5237 & 0.4294 \\
+    Aysén & 0.3788 & 0.3224 & 0.1291 & 0.2458 & 0.3788 & 0.3224 & 0.1291 & 0.2185 \\
+    Magallanes & 0.1403 & 0.0831 & 0.2403 & 0.3548 & 0.1403 & 0.0831 & 0.2136 & 0.3154 \\
+    \midrule
+    Nacional & 0.2490 & 0.2125 & 0.3452 & 0.3027 & 0.3191 & 0.2503 & 0.3832 & 0.3298 \\
+    \bottomrule
+  \end{tabular}
+  \begin{minipage}{\linewidth}
+    \vspace{4pt}
+    \scriptsize
+    \textit{Notas:} C\'alculos sobre la atribuci\'on partidaria fechada (\texttt{salida\_fechada}) con base en \texttt{indices\_regionales.csv} e \texttt{indices\_nacionales.csv} ($N = 564$ observaciones diputado-per\'iodo). El MAD no ponderado promedia $\lvert c_g - \bar{c}\rvert$ entre centroides partidarios; el MAD ponderado promedia $s_g \lvert c_g - \mu\rvert$ seg\'un las cuotas regionales de diputados. Ambos se dividen por el semirrango ideol\'ogico com\'un $R = 1.735836$. Biob\'io y \~Nuble se agrupan en una sola unidad armonizada en los cuatro per\'iodos. El Panel~A re\'une las siete regiones que cumplen simult\'aneamente $n \ge 8$, cobertura $\ge 85\%$, al menos dos partidos con $n \ge 2$ y cambio m\'aximo leave-one-out en Dalton $\le 0.12$ en los cuatro per\'iodos. \textsuperscript{a}Per\'iodo 2022--26 con corte de votaciones en junio de 2025.
+  \end{minipage}
+\end{table}

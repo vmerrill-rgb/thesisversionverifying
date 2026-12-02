@@ -1,0 +1,4 @@
+* only IND -> the dated party affiliatons
+Based on availability in salida -> dated -> salida:
+compare dated spans within period of diverging party affiliation attributions according to rules; dated, unique and the last 
+Rules. 

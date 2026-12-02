@@ -4,18 +4,6 @@
 
 - Python 3.13.5 | numpy 2.3.3 | pandas 2.3.2 | scipy 1.17.0 | Windows-11-10.0.26300-SP0
 - Semilla fija: 20261007 | B(cluster) = 1000, B(período) = 1000, B(medición) = 1000, alpha = 0.05
-
-## 2. Diagnóstico ETL
-
-- filas_totales: 2574
-- filas_duplicadas_Id_Period: 0
-- anchos_IC_negativos: 522
-- anchos_IC_cero: 0
-- quant_parties_inconsistente: 0
-- filas_con_ideologia_sin_partido: 1
-
-Cobertura por período:
-
 ```
            n_total  n_validos   pct
 Period                             
@@ -26,10 +14,9 @@ Periodo_4      429        121  28.2
 Periodo_5      429        163  38.0
 Periodo_6      429        157  36.6
 ```
-
 ## 3. Construcción
 
-D_t = sqrt(sum_p s_p ((y_p - ybar)/R)^2), con y_p centroide partidario de dim_ideology, s_p proporción de legisladores con estimación válida (NO cuota oficial de escaños), R = 1.7358 (mitad del rango global, fijo).
+, con y_p centroide partidario de dim_ideology, s_p proporción de legisladores con estimación válida (NO cuota oficial de escaños), R = 1.7358 (mitad del rango global, fijo).
 
 ## 4. Resultados — atribución 'salida'
 
