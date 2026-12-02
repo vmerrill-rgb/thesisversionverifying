@@ -24,3 +24,11 @@ Follow these strict rules for each folder in `data/`:
 ## Git & Security
 - Never stage, commit, or print `.env` files, API keys, or raw restricted datasets.
 - Never run destructive Git commands (`git push --force`, `git reset --hard`) without explicit confirmation.
+
+## Methods
+- For analytical methods always refer to `docs\Methods.md`
+
+## Reporting 
+- After some exploration and data analysis always generate a succint report with the following sections
+    "Questions/Data/Methods/Analysis/Limitations/Next steps/Replicability"
+- Generate the reports in `docs\llm_reports`
